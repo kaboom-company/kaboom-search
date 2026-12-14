@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaboom Search</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HOME PAGE -->
+<div id="home_page" class="screen active">
+
+    <div class="home-layout">
+
+        <!-- SEARCH HISTORY SIDEBAR -->
+        <aside class="search-sidebar">
+
+            <h3>Search History</h3>
+
+            <div id="searchHistory">
+                <p class="empty-history">Your recent searches will appear here.</p>
+            </div>
+
+            <button id="clearSearchHistory" class="clear-history">
+                Clear history
+            </button>
+
+        </aside>
+
+        <!-- MAIN HOMEPAGE -->
+        <main class="home-main">
+
+            <h1>Kaboom Search</h1>
+            <p>Search the web your way.</p>
+
+            <div class="search-container">
+
+                <input id="searchBar"
+                       placeholder="Search or enter a URL">
+
+                <button id="go">Search</button>
+
+            </div>
+
+            <div class="navigation">
+
+                <div class="nav-item">
+                    <button onclick="window.open('https://sites.google.com/view/kaboomsearch/use-tools?authuser=0', '_blank')">
+                        Use Tools
+                    </button>
+                </div>
+
+                <div class="nav-item">
+                    <button onclick="window.open('https://sites.google.com/view/kaboomsearch/play-games?authuser=0', '_blank')">
+                        Play Games
+                    </button>
+                </div>
+
+                <div class="nav-item">
+                    <button data-page="KaboomAI">
+                        Kaboom A.I.
+                    </button>
+                </div>
+
+                <div class="nav-item">
+                    <button onclick="window.open('https://sites.google.com/view/kaboomsearch/social-media', '_blank')">
+                        Social Media
+                    </button>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+    <!-- USE TOOLS -->
+    <div id="UseTools" class="screen">
+
+        <h1>Use Tools</h1>
+
+        <h2>Explore Tools</h2>
+
+        <div class="tool-grid">
+
+            <a href="https://www.purplemash.com/" target="_blank">
+                🎨 Purple Mash
+            </a>
+
+            <a href="https://www.purplemash.com/?~c3c9Njc0NzM5MiZzZz1mMzIzOTY3YzkyNGY3MDEwMzJmZGE1MWExOTU2YjQyMyZjdXJyZW50U3RhZ2VJbmRleD0="
+               target="_blank">
+                📝 Purple Mash Activity 1
+            </a>
+
+            <a href="https://www.purplemash.com/?~c3c9Njc1NzI0NyZzZz1iMGJlNDA2ZTJkOWE2MGJkOTI3ZmRhZTNmYjQzMzM4YSZjdXJyZW50U3RhZ2VJbmRleD0="
+               target="_blank">
+                📚 Purple Mash Activity 2
+            </a>
+
+            <a href="https://www.purplemash.com/?~c3c9NjczODA0OCZzZz1jMzhjOGNjMDg4MjgwOWVmZWJiNWY4MzliNjEzODFhOSZjdXJyZW50U3RhZ2VJbmRleD0="
+               target="_blank">
+                ✏️ Purple Mash Activity 3
+            </a>
+
+            <a href="https://www.tinkercad.com/joinclass"
+               target="_blank">
+                🧊 Tinkercad
+            </a>
+
+            <a href="https://scratch.mit.edu/"
+               target="_blank">
+                🐱 Scratch
+            </a>
+
+        </div>
+
+        <div class="bottom-nav">
+            <button class="home-button">
+    ← 
+</button>
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 10.5L12 3l9 7.5"></path>
+                    <path d="M5.5 9.5V21h13V9.5"></path>
+                    <path d="M9.5 21v-7h5v7"></path>
+                </svg>
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- PLAY GAMES -->
+    <div id="PlayGames" class="screen">
+
+        <h1>Play Games</h1>
+
+        <div class="tool-grid">
+
+            <a href="https://scratch.mit.edu/projects/1365277597/"
+               target="_blank">
+                🎮 Scratch PLAY: Gaming Console
+            </a>
+
+            <a href="https://scratch.mit.edu/projects/1362045112/"
+               target="_blank">
+                💻 Computer
+            </a>
+
+            <a href="https://scratch.mit.edu/projects/1331910794/"
+               target="_blank">
+                🏎️ Traffic Racer
+            </a>
+
+            <a href="https://scratch.mit.edu/projects/1329929593/"
+               target="_blank">
+                ⚽ Head Soccer
+            </a>
+
+            <a href="https://scratch.mit.edu/projects/1329211072/"
+               target="_blank">
+                🥅 Penalty Shootout
+            </a>
+
+        </div>
+
+
+        <a href="https://scratch.mit.edu/users/Hashir_Adnan/"
+           target="_blank">
+            🎮 More Games
+        </a>
+
+        <div class="bottom-nav">
+            <button class="home-button" aria-label="Home">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 10.5L12 3l9 7.5"></path>
+                    <path d="M5.5 9.5V21h13V9.5"></path>
+                    <path d="M9.5 21v-7h5v7"></path>
+                </svg>
+            </button>
+        </div>
+
+    </div>
+
+
+
+<!-- KABOOM AI -->
+<div id="KaboomAI" class="screen">
+
+    <div class="ai-layout">
+
+        <aside class="ai-sidebar">
+
+            <h2>Kaboom A.I.</h2>
+
+            <button id="newChat">+ New Chat</button>
+
+            <h3>Recent Chats</h3>
+
+            <div id="chatHistory"></div>
+
+        </aside>
+
+        <main class="ai-main">
+
+            <div class="ai-header">
+                <h1>Kaboom A.I.</h1>
+                <p>Your personal AI assistant</p>
+            </div>
+
+            <div class="ai-box">
+
+                <div id="chatMessages" class="chat-messages">
+
+                    <div class="chat-message ai-message">
+                        <strong>Kaboom A.I.</strong>
+                        <p>Hello! Welcome to Kaboom A.I. What would you like to talk about?</p>
+                    </div>
+
+                </div>
+
+                <div class="chat-input-area">
+
+                    <input
+                        id="aiInput"
+                        type="text"
+                        placeholder="Ask Kaboom A.I. anything..."
+                    >
+
+                    <button id="aiRun">Send</button>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <div class="bottom-nav">
+        <button class="home-button" aria-label="Home">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 10.5L12 3l9 7.5"></path>
+                <path d="M5.5 9.5V21h13V9.5"></path>
+                <path d="M9.5 21v-7h5v7"></path>
+            </svg>
+        </button>
+    </div>
+
+</div>
+
+
+    <!-- SOCIAL MEDIA -->
+    <div id="SocialMedia" class="screen">
+
+        <h1>Social Media</h1>
+
+        <div class="tool-grid">
+
+            <a href="https://www.youtube.com/" target="_blank">
+                YouTube
+            </a>
+
+            <a href="https://www.tiktok.com/en-GB/" target="_blank">
+                TikTok
+            </a>
+
+        </div>
+
+        <div class="bottom-nav">
+            <button class="home-button" aria-label="Home">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 10.5L12 3l9 7.5"></path>
+                    <path d="M5.5 9.5V21h13V9.5"></path>
+                    <path d="M9.5 21v-7h5v7"></path>
+                </svg>
+            </button>
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
