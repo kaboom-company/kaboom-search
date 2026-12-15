@@ -305,7 +305,7 @@ function getAIResponse(question) {
 
 // SEND MESSAGE
 
-function sendMessage() {
+async function sendMessage() {
 
     var question = aiInput.value.trim();
 
@@ -324,7 +324,6 @@ function sendMessage() {
     saveMessage(question, "user");
 
     aiInput.value = "";
-
     aiRun.disabled = true;
     aiRun.textContent = "Thinking...";
 
@@ -336,20 +335,58 @@ function sendMessage() {
 
     chatMessages.appendChild(typing);
 
-    setTimeout(function() {
+    try {
+
+        var response = await fetch(
+            "https://kaboom-ai-backend.hashiradnan78910.workers.dev/",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: question,
+                    history: currentChat.messages
+                        .slice(-9, -1)
+                        .map(function(message) {
+                            return {
+                                role: message.sender === "ai"
+                                    ? "assistant"
+                                    : "user",
+                                content: message.text
+                            };
+                        })
+                })
+            }
+        );
+
+        var data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "AI request failed.");
+        }
 
         typing.remove();
 
-        var answer = getAIResponse(question);
+        saveMessage(data.reply, "ai");
 
-        saveMessage(answer, "ai");
+    } catch (error) {
 
-        aiRun.disabled = false;
-        aiRun.textContent = "Send";
+        typing.remove();
 
-        renderHistory();
+        saveMessage(
+            "Sorry! Kaboom A.I. couldn't connect. Please try again.",
+            "ai"
+        );
 
-    }, 1000);
+        console.error(error);
+
+    }
+
+    aiRun.disabled = false;
+    aiRun.textContent = "Send";
+
+    renderHistory();
 
 }
 
