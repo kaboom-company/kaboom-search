@@ -368,7 +368,8 @@ async function sendMessage() {
 
         typing.remove();
 
-        saveMessage(data.reply, "ai");
+        console.log("AI REPLY:", data.reply);
+saveMessage(data.reply, "ai");
 
     } catch (error) {
 
