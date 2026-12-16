@@ -119,7 +119,7 @@ function performSearch() {
         window.open("https://sites.google.com/view/kaboomsearch/play-games?authuser=0", "_blank");
     }
 
-    else if (search.includes("ai")) {
+    else if (search === ("ai")) {
         showScreen("KaboomAI");
     }
 
