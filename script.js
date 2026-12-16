@@ -361,7 +361,8 @@ async function sendMessage() {
         );
 
         var data = await response.json();
-
+console.log("FULL AI DATA:", data);
+console.log("AI REPLY:", data.reply);
         if (!response.ok) {
             throw new Error(data.error || "AI request failed.");
         }
