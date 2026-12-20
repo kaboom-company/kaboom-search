@@ -135,6 +135,13 @@ p {
     margin-bottom: 35px;
 }
 
+#Themeswitch {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 100px;
+    height: auto;
+}
 /* SEARCH BAR */
 
 .search-container {
