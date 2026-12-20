@@ -38,6 +38,34 @@ document.querySelectorAll(".home-button").forEach(function(button) {
 
 });
 
+// THEME SWITCH
+function changeBackground() {
+    if (document.body.style.backgroundColor === "rgb(32, 32, 32)") {
+        document.body.style.backgroundColor = "#F6F6F5";
+    } else {
+        document.body.style.backgroundColor = "#202020";
+    }
+}
+
+function changeImage() {
+    document.getElementById("Themeswitch").src = "Dark mode icon.png";
+}
+
+let imageOne = true;
+
+function changeImage() {
+
+    let image = document.getElementById("Themeswitch");
+
+    if (imageOne) {
+        image.src = "Dark mode icon.png";
+    } else {
+        image.src = "Light Mode icon.png";
+    }
+
+    imageOne = !imageOne;
+}
+
 
 // =================================
 // TEMPORARY SEARCH HISTORY
