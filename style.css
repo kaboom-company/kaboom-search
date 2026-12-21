@@ -10,8 +10,8 @@
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
-    background: #f6f6f5;
-    color: #252525;
+    background: var(--background);
+    color: var(--text);
 }
 
 :root {
@@ -19,6 +19,25 @@ body {
     --dark: #252525;
     --light: #ffffff;
     --border: #e5e5e5;
+
+    --background: #f6f6f5;
+    --surface: white;
+    --text: #252525;
+    --muted: #777;
+    --ai: #F2F2F2;
+    --sidebar: #F2F2F2;
+    --hover: #FFFFFF;
+}
+
+body[data-theme="dark"] {
+    --background: #202020;
+    --surface: #303030;
+    --text: #ffffff;
+    --muted: #bbbbbb;
+    --border: #484848;
+    --ai: #3b3a3a;
+    --sidebar: #3b3a3a;
+    --hover: #202020
 }
 
 /* PAGE SYSTEM */
@@ -64,7 +83,7 @@ p {
 .search-sidebar {
     width: 250px;
     flex-shrink: 0;
-    background: white;
+    background: var(--sidebar);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 22px;
@@ -77,7 +96,7 @@ p {
 }
 
 .empty-history {
-    color: #888;
+    color: var: (--text);
     font-size: 14px;
 }
 
@@ -88,16 +107,16 @@ p {
     margin-bottom: 5px;
     border: none;
     border-radius: 5px;
-    background: transparent;
-    color: #444;
+    color: var(--text);
     text-align: left;
     font-size: 14px;
     font-weight: normal;
     cursor: pointer;
+    background: var(--sidebar);
 }
 
 .search-history-item:hover {
-    background: #fff0e9;
+    background: var(--hover);
     color: var(--orange);
 }
 
@@ -135,7 +154,7 @@ p {
     margin-bottom: 35px;
 }
 
-#Themeswitch {
+#Themeswitch  {
     position: absolute;
     top: 20px;
     right: 20px;
@@ -157,8 +176,8 @@ input {
     padding: 15px 17px;
     border: 1px solid #d8d8d8;
     border-radius: 7px;
-    background: white;
-    color: var(--dark);
+    background: var(--surface);
+    color: var(--text);
     font-size: 16px;
     outline: none;
 }
@@ -205,8 +224,8 @@ button {
     padding: 14px 20px;
     border: 1px solid #dedede;
     border-radius: 7px;
-    background: white;
-    color: #333;
+    background: var(--surface);
+    color: var(--text);
     font-size: 15px;
     font-weight: 600;
 }
@@ -214,7 +233,7 @@ button {
 .nav-item button:hover {
     border-color: var(--orange);
     color: var(--orange);
-    background: #fffaf7;
+    background: var(--hover);
 }
 
 /* TOOLS AND GAMES */
@@ -233,7 +252,7 @@ a {
     padding: 14px 22px;
     border: 1px solid var(--border);
     border-radius: 7px;
-    background: white;
+    background: var(--surface);
     color: var(--orange);
     text-decoration: none;
     font-weight: 600;
@@ -241,7 +260,7 @@ a {
 
 a:hover {
     border-color: var(--orange);
-    background: #fff8f4;
+    background: var(--hover);
 }
 
 /* HOME BUTTON */
@@ -252,8 +271,8 @@ a:hover {
     padding: 10px 16px;
     border: 1px solid #ddd;
     border-radius: 6px;
-    background: white;
-    color: #444;
+    background: var(--surface);
+    color: var(--text);
     font-size: 14px;
     font-weight: 600;
 }
@@ -261,6 +280,7 @@ a:hover {
 .home-button:hover {
     border-color: var(--orange);
     color: var(--orange);
+    background: var(--hover)
 }
 
 /* KABOOM AI LAYOUT */
@@ -282,8 +302,8 @@ a:hover {
     padding: 22px;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: white;
-    color: var(--dark);
+    background: var(--surface);
+    color: var(--text);
 }
 
 .ai-sidebar h2 {
@@ -321,8 +341,8 @@ a:hover {
     padding: 10px;
     border: none;
     border-radius: 5px;
-    background: #f6f6f5;
-    color: #444;
+    background: var(--surface);
+    color: var(--text);
     text-align: left;
     font-size: 13px;
     font-weight: normal;
@@ -330,7 +350,7 @@ a:hover {
 }
 
 .history-item:hover {
-    background: #fff0e9;
+    background: var(--hover);
     color: var(--orange);
 }
 
@@ -366,7 +386,7 @@ a:hover {
     padding: 18px;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: white;
+    background: var(--surface);
 }
 
 /* CHAT MESSAGES */
@@ -394,8 +414,8 @@ a:hover {
 
 .ai-message {
     align-self: flex-start;
-    background: #f2f2f2;
-    color: #333;
+    background: var(--ai);
+    color: var(--text);
 }
 
 .user-message {
