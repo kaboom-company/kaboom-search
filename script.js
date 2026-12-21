@@ -47,25 +47,34 @@ function changeBackground() {
     }
 }
 
-function changeImage() {
-    document.getElementById("Themeswitch").src = "Dark mode icon.png";
-}
+// THEME SWITCH
 
-let imageOne = true;
+let theme = "light";
+
+function changeBackground() {
+
+    if (theme === "light") {
+        theme = "dark";
+    } else {
+        theme = "light";
+    }
+
+    document.body.dataset.theme = theme;
+
+    changeImage();
+}
 
 function changeImage() {
 
     let image = document.getElementById("Themeswitch");
 
-    if (imageOne) {
+    if (theme === "dark") {
         image.src = "Dark mode icon.png";
     } else {
         image.src = "Light Mode icon.png";
     }
 
-    imageOne = !imageOne;
 }
-
 
 // =================================
 // TEMPORARY SEARCH HISTORY
