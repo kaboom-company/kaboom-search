@@ -537,3 +537,135 @@ a:hover {
 
 }
 
+/* SEARCH RESULTS PAGE */
+
+.results-header {
+    max-width: 850px;
+    margin: 35px auto 25px;
+    text-align: left;
+}
+
+.results-header h1 {
+    color: var(--orange);
+    font-size: 38px;
+}
+
+.results-header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* RESULTS LIST */
+
+.search-results {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.search-result {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.search-result h3 {
+    margin: 0 0 7px;
+    font-size: 19px;
+}
+
+.search-result a {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--orange);
+    font-weight: 600;
+}
+
+.search-result a:hover {
+    text-decoration: underline;
+}
+
+.search-result p {
+    margin: 7px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* RESULTS ANIMATION */
+
+#SearchResults.active .results-header,
+#SearchResults.active .search-results,
+#SearchResults.active .home-button {
+    animation: none;
+    opacity: 1;
+    transform: none;
+}
+
+
+@keyframes resultsAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* RESULTS PAGE SEARCH BAR */
+
+.results-top {
+    max-width: 850px;
+    margin: 20px auto 30px;
+}
+
+.results-top h1 {
+    color: var(--orange);
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.results-search-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+#resultsSearchBar {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 17px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 16px;
+}
+
+#resultsSearchButton {
+    padding: 14px 24px;
+    border: 1px solid var(--orange);
+    border-radius: 7px;
+    background: var(--orange);
+    color: white;
+    font-weight: bold;
+}
+
+#resultsSearchButton:hover {
+    background: #bd4516;
+}
+
+@media (max-width: 600px) {
+    .results-search-container {
+        flex-direction: column;
+    }
+
+    #resultsSearchButton {
+        width: 100%;
+    }
+}
