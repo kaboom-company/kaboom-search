@@ -11,14 +11,13 @@
 
 <body>
 
+
 <!-- HOME PAGE -->
 <div id="home_page" class="screen active">
 
     <div class="home-layout">
 
-        <!-- SEARCH HISTORY SIDEBAR -->
         <aside class="search-sidebar">
-
             <h3>Search History</h3>
 
             <div id="searchHistory">
@@ -28,25 +27,22 @@
             <button id="clearSearchHistory" class="clear-history">
                 Clear history
             </button>
-
         </aside>
 
-        <!-- MAIN HOMEPAGE -->
         <main class="home-main">
 
             <h1>Kaboom Search</h1>
             <p>Search the web your way.</p>
-    <img src="Light Mode icon.png" id="Themeswitch"
-             width="100"
-     onclick="changeBackground(); changeImage()"
-     style="cursor: pointer;">
+
+            <img src="Light Mode icon.png"
+                 id="Themeswitch"
+                 width="100"
+                 onclick="changeBackground(); changeImage()"
+                 style="cursor: pointer;">
+
             <div class="search-container">
-
-                <input id="searchBar"
-                       placeholder="Search or enter a URL">
-
+                <input id="searchBar" placeholder="Search or enter a URL">
                 <button id="go">Search</button>
-
             </div>
 
             <div class="navigation">
@@ -64,9 +60,7 @@
                 </div>
 
                 <div class="nav-item">
-                    <button data-page="KaboomAI">
-                        Kaboom A.I.
-                    </button>
+                    <button data-page="KaboomAI">Kaboom A.I.</button>
                 </div>
 
                 <div class="nav-item">
@@ -83,7 +77,47 @@
 
 </div>
 
-    <!-- PLAY GAMES -->
+
+<!-- SEARCH RESULTS PAGE -->
+
+<!-- SEARCH RESULTS PAGE -->
+<div id="SearchResults" class="screen">
+
+    <div class="results-top">
+
+        <h1>Kaboom Search</h1>
+
+        <div class="results-search-container">
+
+            <input
+                id="resultsSearchBar"
+                placeholder="Search the web..."
+            >
+
+            <button id="resultsSearchButton">
+                Search
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="results-header">
+        <p id="resultsCount"></p>
+    </div>
+
+    <div id="resultsList" class="search-results"></div>
+
+    <button id="returnHome" class="home-button">
+         Return to Homepage
+    </button>
+
+</div>
+
+
+
+<!-- PLAY GAMES -->
+
     <div id="PlayGames" class="screen">
 
         <h1>Play Games</h1>
