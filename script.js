@@ -39,15 +39,6 @@ document.querySelectorAll(".home-button").forEach(function(button) {
 });
 
 // THEME SWITCH
-function changeBackground() {
-    if (document.body.style.backgroundColor === "rgb(32, 32, 32)") {
-        document.body.style.backgroundColor = "#F6F6F5";
-    } else {
-        document.body.style.backgroundColor = "#202020";
-    }
-}
-
-// THEME SWITCH
 
 let theme = "light";
 
@@ -141,43 +132,137 @@ clearHistoryButton.addEventListener("click", function() {
 
 // SEARCH BAR
 
-function performSearch() {
+
+async function performSearch() {
 
     var searchText = document.getElementById("searchBar").value.trim();
     var search = searchText.toLowerCase();
 
-    if (search === "") return;
+    if (searchText === "") return;
+
     addSearchHistory(searchText);
+
+    // SPECIAL PAGE SHORTCUTS
+
     if (search.includes("use tools")) {
         window.open("https://sites.google.com/view/kaboomsearch/use-tools?authuser=0", "_blank");
+        return;
     }
 
-    else if (search.includes("games")) {
+    if (search.includes("games")) {
         window.open("https://sites.google.com/view/kaboomsearch/play-games?authuser=0", "_blank");
+        return;
     }
 
-    else if (search === ("ai")) {
+    if (search === "ai") {
         showScreen("KaboomAI");
+        return;
     }
 
-    else if (search.includes("social media")) {
+    if (search.includes("social media")) {
         window.open("https://sites.google.com/view/kaboomsearch/social-media", "_blank");
+        return;
     }
 
-    else {
-        var url = searchText;
+    // OPEN DIRECT URLS
 
-        if (!url.startsWith("http://") &&
-            !url.startsWith("https://")) {
-            url = "https://www.google.com/search?q=" + encodeURIComponent(searchText);
+    if (searchText.startsWith("http://") ||
+        searchText.startsWith("https://")) {
+        window.open(searchText, "_blank");
+        return;
+    }
+
+    // OPEN SEARCH RESULTS PAGE
+
+    var resultsList = document.getElementById("resultsList");
+    var resultsCount = document.getElementById("resultsCount");
+
+    showScreen("SearchResults");
+
+    resultsList.innerHTML = "<p>Searching the web...</p>";
+    resultsCount.textContent = "Searching...";
+
+    try {
+
+        var response = await fetch(
+            "https://kaboom-ai-backend.hashiradnan78910.workers.dev/",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    action: "search",
+                    query: searchText
+                })
+            }
+        );
+
+        var data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Search request failed.");
         }
 
-        window.open(url, "_blank");
+        if (!data.results || data.results.length === 0) {
+            resultsList.innerHTML = "<p>No results found. Try another search.</p>";
+            resultsCount.textContent = "No results";
+            return;
+        }
+
+        resultsList.innerHTML = "";
+        resultsCount.textContent = data.results.length + " search results";
+
+        data.results.forEach(function(result) {
+
+            var item = document.createElement("div");
+            item.className = "search-result";
+
+            var heading = document.createElement("h3");
+            var link = document.createElement("a");
+
+            link.textContent = result.title || result.url;
+            link.href = result.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            heading.appendChild(link);
+
+            var description = document.createElement("p");
+            description.textContent = result.content || "";
+
+            item.appendChild(heading);
+            item.appendChild(description);
+
+            resultsList.appendChild(item);
+
+        });
+
+    } catch (error) {
+
+        resultsList.innerHTML =
+            "<p>Sorry! Something went wrong while searching.</p>";
+
+        resultsCount.textContent = "Search failed";
+
+        console.error("Kaboom Search error:", error);
+
     }
 
 }
 
 document.getElementById("go").addEventListener("click", performSearch);
+document.getElementById("go").addEventListener("click", performSearch);
+
+// BACK TO HOMEPAGE
+
+document.getElementById("returnHome").addEventListener("click", function() {
+
+    showScreen("home_page");
+
+});
+
+// SEARCH BAR ENTER KEY
 
 document.getElementById("searchBar").addEventListener("keydown", function(event) {
 
@@ -186,7 +271,6 @@ document.getElementById("searchBar").addEventListener("keydown", function(event)
     }
 
 });
-
 
 
 // =================================
@@ -447,3 +531,29 @@ newChatButton.addEventListener("click", newChat);
 // START FIRST CHAT
 
 newChat();
+
+
+// RESULTS PAGE SEARCH BAR
+
+document.getElementById("resultsSearchButton")
+    .addEventListener("click", function() {
+
+        var newSearch = document.getElementById("resultsSearchBar").value.trim();
+
+        if (newSearch === "") return;
+
+        document.getElementById("searchBar").value = newSearch;
+
+        performSearch();
+
+    });
+
+document.getElementById("resultsSearchBar")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            document.getElementById("resultsSearchButton").click();
+        }
+
+    });
+
