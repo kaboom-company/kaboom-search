@@ -84,34 +84,28 @@
 
         <h1>Kaboom Search</h1>
 
-       <div class="results-search-container">
+        <div class="results-search-container">
+            <input id="resultsSearchBar" placeholder="Search the web...">
+            <button id="resultsSearchButton">Search</button>
+        </div>
 
-    <input
-        id="resultsSearchBar"
-        placeholder="Search the web..."
-    >
+        <div class="search-tabs">
+            <button id="allTab" class="search-tab active">All</button>
+            <button id="imagesTab" class="search-tab">Images</button>
+        </div>
 
-    <button id="resultsSearchButton">
-        Search
-    </button>
+    </div>
+
+    <div id="resultsCount"></div>
+
+    <div id="resultsList"></div>
+
+    <div class="bottom-nav">
+        <button class="home-button">Return to Homepage</button>
+    </div>
 
 </div>
-
-<!-- SEARCH MODE TOGGLE -->
-
-<div class="search-tabs">
-    <button id="allTab" class="search-tab active"
-        onclick="changeSearchMode('all')">
-        All
-    </button>
-
-    <button id="imagesTab" class="search-tab"
-        onclick="changeSearchMode('images')">
-        Images
-    </button>
-</div>
-
-
+    
 <!-- PLAY GAMES -->
 
     <div id="PlayGames" class="screen">
