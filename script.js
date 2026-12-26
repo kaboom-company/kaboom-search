@@ -130,56 +130,69 @@ clearHistoryButton.addEventListener("click", function() {
 
 });
 
-// SEARCH BAR
 
+// =================================
+// KABOOM SEARCH + IMAGE SEARCH
+// =================================
 
-async function performSearch() {
+var searchMode = "all";
+var lastSearchQuery = "";
 
-    var searchText = document.getElementById("searchBar").value.trim();
-    var search = searchText.toLowerCase();
+async function performSearch(query, mode) {
+
+    var searchText = (query || document.getElementById("searchBar").value).trim();
+    var activeMode = mode || searchMode;
 
     if (searchText === "") return;
 
+    searchMode = activeMode;
+    lastSearchQuery = searchText;
+
     addSearchHistory(searchText);
 
-    // SPECIAL PAGE SHORTCUTS
+    // SPECIAL PAGE SHORTCUTS - NORMAL SEARCH ONLY
 
-    if (search.includes("use tools")) {
-        window.open("https://sites.google.com/view/kaboomsearch/use-tools?authuser=0", "_blank");
-        return;
+    if (activeMode === "all") {
+
+        var search = searchText.toLowerCase();
+
+        if (search.includes("use tools")) {
+            window.open("https://sites.google.com/view/kaboomsearch/use-tools?authuser=0", "_blank");
+            return;
+        }
+
+        if (search.includes("games")) {
+            window.open("https://sites.google.com/view/kaboomsearch/play-games?authuser=0", "_blank");
+            return;
+        }
+
+        if (search === "ai") {
+            showScreen("KaboomAI");
+            return;
+        }
+
+        if (search.includes("social media")) {
+            window.open("https://sites.google.com/view/kaboomsearch/social-media", "_blank");
+            return;
+        }
+
+        if (
+            searchText.startsWith("http://") ||
+            searchText.startsWith("https://")
+        ) {
+            window.open(searchText, "_blank");
+            return;
+        }
     }
-
-    if (search.includes("games")) {
-        window.open("https://sites.google.com/view/kaboomsearch/play-games?authuser=0", "_blank");
-        return;
-    }
-
-    if (search === "ai") {
-        showScreen("KaboomAI");
-        return;
-    }
-
-    if (search.includes("social media")) {
-        window.open("https://sites.google.com/view/kaboomsearch/social-media", "_blank");
-        return;
-    }
-
-    // OPEN DIRECT URLS
-
-    if (searchText.startsWith("http://") ||
-        searchText.startsWith("https://")) {
-        window.open(searchText, "_blank");
-        return;
-    }
-
-    // OPEN SEARCH RESULTS PAGE
 
     var resultsList = document.getElementById("resultsList");
     var resultsCount = document.getElementById("resultsCount");
 
+    document.getElementById("resultsSearchBar").value = searchText;
+
     showScreen("SearchResults");
 
-    resultsList.innerHTML = "<p>Searching the web...</p>";
+    resultsList.innerHTML = "<p>Searching...</p>";
     resultsCount.textContent = "Searching...";
 
     try {
@@ -192,7 +205,7 @@ async function performSearch() {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    action: "search",
+                    action: activeMode === "images" ? "images" : "search",
                     query: searchText
                 })
             }
@@ -204,14 +217,69 @@ async function performSearch() {
             throw new Error(data.error || "Search request failed.");
         }
 
+        resultsList.innerHTML = "";
+
+        // =================================
+        // PIXABAY IMAGE RESULTS
+        // =================================
+
+        if (activeMode === "images") {
+
+            if (!data.images || data.images.length === 0) {
+                resultsList.innerHTML =
+                    "<p>No images found. Try another search.</p>";
+
+                resultsCount.textContent = "No images found";
+                return;
+            }
+
+            resultsCount.textContent =
+                data.total + " images found";
+
+            var imageGrid = document.createElement("div");
+            imageGrid.className = "image-results-grid";
+
+            data.images.forEach(function(image) {
+
+                var card = document.createElement("a");
+
+                card.className = "image-result-card";
+                card.href = image.pageURL;
+                card.target = "_blank";
+                card.rel = "noopener noreferrer";
+                card.title = image.tags || "View image on Pixabay";
+
+                var picture = document.createElement("img");
+
+                picture.src = image.previewURL;
+                picture.alt = image.tags || "Pixabay image";
+                picture.loading = "lazy";
+
+                card.appendChild(picture);
+                imageGrid.appendChild(card);
+
+            });
+
+            resultsList.appendChild(imageGrid);
+
+            return;
+        }
+
+        // =================================
+        // NORMAL TAVILY SEARCH RESULTS
+        // =================================
+
         if (!data.results || data.results.length === 0) {
-            resultsList.innerHTML = "<p>No results found. Try another search.</p>";
+
+            resultsList.innerHTML =
+                "<p>No results found. Try another search.</p>";
+
             resultsCount.textContent = "No results";
             return;
         }
 
-        resultsList.innerHTML = "";
-        resultsCount.textContent = data.results.length + " search results";
+        resultsCount.textContent =
+            data.results.length + " search results";
 
         data.results.forEach(function(result) {
 
@@ -251,9 +319,12 @@ async function performSearch() {
 
 }
 
-document.getElementById("go").addEventListener("click", performSearch);
-document.getElementById("go").addEventListener("click", performSearch);
-
+document.getElementById("go").addEventListener("click", function() {
+    performSearch(
+        document.getElementById("searchBar").value,
+        "all"
+    );
+});
 // BACK TO HOMEPAGE
 
 document.getElementById("returnHome").addEventListener("click", function() {
@@ -538,16 +609,12 @@ newChat();
 document.getElementById("resultsSearchButton")
     .addEventListener("click", function() {
 
-        var newSearch = document.getElementById("resultsSearchBar").value.trim();
-
-        if (newSearch === "") return;
-
-        document.getElementById("searchBar").value = newSearch;
-
-        performSearch();
+        performSearch(
+            document.getElementById("resultsSearchBar").value,
+            searchMode
+        );
 
     });
-
 document.getElementById("resultsSearchBar")
     .addEventListener("keydown", function(event) {
 
@@ -557,3 +624,30 @@ document.getElementById("resultsSearchBar")
 
     });
 
+// =================================
+// SEARCH MODE TOGGLE
+// =================================
+
+var allTab = document.getElementById("allTab");
+var imagesTab = document.getElementById("imagesTab");
+
+function changeSearchMode(mode) {
+
+    searchMode = mode;
+
+    allTab.classList.toggle("active", mode === "all");
+    imagesTab.classList.toggle("active", mode === "images");
+
+    if (lastSearchQuery !== "") {
+        performSearch(lastSearchQuery, mode);
+    }
+
+}
+
+allTab.addEventListener("click", function() {
+    changeSearchMode("all");
+});
+
+imagesTab.addEventListener("click", function() {
+    changeSearchMode("images");
+});
