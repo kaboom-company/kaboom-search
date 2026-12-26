@@ -45,37 +45,40 @@
                 <button id="go">Search</button>
             </div>
 
-            <div class="navigation">
+     <div class="navigation">
 
-                <div class="nav-item">
-                    <button onclick="window.open('https://sites.google.com/view/kaboomsearch/use-tools?authuser=0', '_blank')">
-                        Use Tools
-                    </button>
-                </div>
-
-                <div class="nav-item">
-                    <button onclick="window.open('https://sites.google.com/view/kaboomsearch/play-games?authuser=0', '_blank')">
-                        Play Games
-                    </button>
-                </div>
-
-                <div class="nav-item">
-                    <button data-page="KaboomAI">Kaboom A.I.</button>
-                </div>
-
-                <div class="nav-item">
-                    <button onclick="window.open('https://sites.google.com/view/kaboomsearch/social-media', '_blank')">
-                        Social Media
-                    </button>
-                </div>
-
-            </div>
-
-        </main>
-
+    <div class="nav-item">
+        <button onclick="window.open('https://sites.google.com/view/kaboomsearch/use-tools?authuser=0', '_blank')">
+            Use Tools
+        </button>
     </div>
 
-</div>
+    <div class="nav-item">
+        <button onclick="window.open('https://sites.google.com/view/kaboomsearch/play-games?authuser=0', '_blank')">
+            Play Games
+        </button>
+    </div>
+
+    <div class="nav-item">
+        <button data-page="KaboomAI">Kaboom A.I.</button>
+    </div>
+
+    <!-- SEARCH MODE TOGGLE -->
+<div class="mode-toggle">
+    <button id="homeAllTab" class="mode-button active" type="button">
+        All
+    </button>
+
+    <button id="homeDirectTab" class="mode-button" type="button">
+        Direct Links
+    </button>
+</div> <!-- closes navigation -->
+
+        </main> <!-- closes home-main -->
+
+    </div> <!-- closes home-layout -->
+
+</div> <!-- closes home_page -->
 
 <!-- SEARCH RESULTS PAGE -->
 <div id="SearchResults" class="screen">
@@ -88,11 +91,14 @@
             <input id="resultsSearchBar" placeholder="Search the web...">
             <button id="resultsSearchButton">Search</button>
         </div>
-
-        <div class="search-tabs">
-            <button id="allTab" class="search-tab active">All</button>
-            <button id="imagesTab" class="search-tab">Images</button>
-        </div>
+<div class="search-tabs">
+    <button id="allTab" class="search-tab active">All</button>
+    <button id="imagesTab" class="search-tab">Images</button>
+    <button id="clipsTab" class="search-tab">Clips</button>
+    <button id="soundsTab" class="search-tab">Sounds</button>
+    <button id="shoppingTab" class="search-tab">Shopping</button>
+    <button id="newsTab" class="search-tab">News</button>
+</div>
 
     </div>
 
