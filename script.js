@@ -135,24 +135,101 @@ clearHistoryButton.addEventListener("click", function() {
 // KABOOM SEARCH + IMAGE SEARCH
 // =================================
 
-var searchMode = "all";
+var homeMode = "all";
+var resultsMode = "all";
 var lastSearchQuery = "";
 
 async function performSearch(query, mode) {
 
     var searchText = (query || document.getElementById("searchBar").value).trim();
-    var activeMode = mode || searchMode;
-
+var activeMode = mode || homeMode;
     if (searchText === "") return;
-
-    searchMode = activeMode;
-    lastSearchQuery = searchText;
+searchMode = activeMode;
+lastSearchQuery = searchText;
 
     addSearchHistory(searchText);
 
     // SPECIAL PAGE SHORTCUTS - NORMAL SEARCH ONLY
 
-    if (activeMode === "all") {
+if (activeMode === "direct") {
+    // TOP GLOBAL GOOGLE SEARCH SHORTCUTS
+    var websiteShortcuts = {
+
+        // Search ranking: website names
+        "chatgpt": "https://chatgpt.com/",
+        "chat gpt": "https://chatgpt.com/",
+        "gpt": "https://chatgpt.com/",
+        "whatsapp web": "https://web.whatsapp.com/",
+        "wa web": "https://web.whatsapp.com/",
+        "youtube": "https://www.youtube.com/",
+        "yt": "https://www.youtube.com/",
+        "amazon": "https://www.amazon.com/",
+        "canva": "https://www.canva.com/",
+        "facebook": "https://www.facebook.com/",
+        "fb": "https://www.facebook.com/",
+        "gmail": "https://mail.google.com/",
+        "instagram": "https://www.instagram.com/",
+        "ig": "https://www.instagram.com/",
+        "google": "https://www.google.com/",
+        "gemini": "https://gemini.google.com/",
+        "gemini ai": "https://gemini.google.com/",
+        "whatsapp": "https://www.whatsapp.com/",
+        "roblox": "https://www.roblox.com/",
+        "tiktok": "https://www.tiktok.com/",
+        "google translate": "https://translate.google.com/",
+        "pinterest": "https://www.pinterest.com/",
+        "wordle": "https://www.nytimes.com/games/wordle/index.html",
+        "google maps": "https://maps.google.com/",
+        "maps": "https://maps.google.com/",
+        "netflix": "https://www.netflix.com/",
+        "outlook": "https://outlook.live.com/",
+        "yahoo": "https://www.yahoo.com/",
+        "yahoo mail": "https://mail.yahoo.com/",
+        "linkedin": "https://www.linkedin.com/",
+        "spotify": "https://open.spotify.com/",
+        "discord": "https://discord.com/",
+        "twitter": "https://x.com/",
+        "x": "https://x.com/",
+        "hotmail": "https://outlook.live.com/",
+        "shein": "https://www.shein.com/",
+        "walmart": "https://www.walmart.com/",
+        "bbc news": "https://www.bbc.co.uk/news",
+        "ebay": "https://www.ebay.com/",
+        "ikea": "https://www.ikea.com/",
+        "temu": "https://www.temu.com/",
+        "flipkart": "https://www.flipkart.com/",
+        "google docs": "https://docs.google.com/",
+        "openai": "https://openai.com/",
+        "amazon prime": "https://www.primevideo.com/",
+        "yandex": "https://yandex.com/",
+        "google flights": "https://www.google.com/travel/flights",
+        "speedtest": "https://www.speedtest.net/",
+        "speed test": "https://www.speedtest.net/",
+        "poki": "https://poki.com/",
+        "kahoot": "https://kahoot.com/",
+        "premier league": "https://www.premierleague.com/",
+        "nfl": "https://www.nfl.com/",
+        "nba": "https://www.nba.com/",
+        "real madrid": "https://www.realmadrid.com/",
+        "ipl": "https://www.iplt20.com/"
+    };
+// Direct Links didn't find a shortcut.
+// Fall back to normal web search.
+if (activeMode === "direct") {
+    activeMode = "all";
+}
+
+resultsMode = activeMode;
+
+updateResultsButtons(resultsMode);
+    // NORMALISE SEARCH AND CHECK FOR EXACT MATCH
+    var shortcutQuery = searchText.toLowerCase().trim()
+        .replace(/\s+/g, " ");
+
+    if (websiteShortcuts[shortcutQuery]) {
+        window.open(websiteShortcuts[shortcutQuery], "_blank");
+        return;
+    }
 
         var search = searchText.toLowerCase();
 
@@ -205,8 +282,13 @@ async function performSearch(query, mode) {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    action: activeMode === "images" ? "images" : "search",
-                    query: searchText
+action:
+    activeMode === "images" ? "images" :
+    activeMode === "clips" ? "videos" :
+    activeMode === "news" ? "news" :
+    "search",
+
+query: searchText
                 })
             }
         );
@@ -264,7 +346,97 @@ async function performSearch(query, mode) {
 
             return;
         }
+// =================================
+// PIXABAY VIDEO RESULTS
+// =================================
 
+if (activeMode === "clips") {
+
+    if (!data.videos || data.videos.length === 0) {
+        resultsList.innerHTML = "<p>No videos found. Try another search.</p>";
+        resultsCount.textContent = "No videos found";
+        return;
+    }
+
+    resultsCount.textContent = data.total + " videos found";
+
+    var videoGrid = document.createElement("div");
+    videoGrid.className = "video-results-grid";
+
+    data.videos.forEach(function(video) {
+
+        var card = document.createElement("div");
+        card.className = "video-result-card";
+
+        var player = document.createElement("video");
+        player.src = video.videoURL;
+        player.poster = video.thumbnailURL;
+        player.controls = true;
+        player.preload = "none";
+        player.playsInline = true;
+
+        var title = document.createElement("p");
+        title.textContent = video.tags || "Pixabay video";
+
+        var source = document.createElement("a");
+        source.href = video.pageURL;
+        source.target = "_blank";
+        source.rel = "noopener noreferrer";
+        source.textContent = "View on Pixabay";
+
+        card.appendChild(player);
+        card.appendChild(title);
+        card.appendChild(source);
+
+        videoGrid.appendChild(card);
+
+    });
+
+    resultsList.appendChild(videoGrid);
+
+    return;
+}
+// =================================
+// TAVILY NEWS RESULTS
+// =================================
+
+if (activeMode === "news") {
+
+    if (!data.results || data.results.length === 0) {
+        resultsList.innerHTML = "<p>No news articles found.</p>";
+        resultsCount.textContent = "No news found";
+        return;
+    }
+
+    resultsCount.textContent = data.results.length + " news articles";
+
+    data.results.forEach(function(article) {
+
+        var item = document.createElement("div");
+        item.className = "search-result";
+
+        var heading = document.createElement("h3");
+        var link = document.createElement("a");
+
+        link.textContent = article.title || article.url;
+        link.href = article.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        heading.appendChild(link);
+
+        var description = document.createElement("p");
+        description.textContent = article.content || "";
+
+        item.appendChild(heading);
+        item.appendChild(description);
+
+        resultsList.appendChild(item);
+
+    });
+
+    return;
+}
         // =================================
         // NORMAL TAVILY SEARCH RESULTS
         // =================================
@@ -322,17 +494,18 @@ async function performSearch(query, mode) {
 document.getElementById("go").addEventListener("click", function() {
     performSearch(
         document.getElementById("searchBar").value,
-        "all"
+        homeMode
     );
 });
-
-
 // SEARCH BAR ENTER KEY
 
 document.getElementById("searchBar").addEventListener("keydown", function(event) {
 
     if (event.key === "Enter") {
-        performSearch();
+      performSearch(
+    document.getElementById("searchBar").value,
+    homeMode
+);
     }
 
 });
@@ -605,7 +778,7 @@ document.getElementById("resultsSearchButton")
 
         performSearch(
             document.getElementById("resultsSearchBar").value,
-            searchMode
+            resultsMode
         );
 
     });
@@ -618,21 +791,85 @@ document.getElementById("resultsSearchBar")
 
     });
 
+
 // =================================
-// SEARCH MODE TOGGLE
+// SEPARATE SEARCH MODE TOGGLES
 // =================================
 
-var searchMode = "all";
-var lastSearchQuery = "";
 var allTab = document.getElementById("allTab");
 var imagesTab = document.getElementById("imagesTab");
+var clipsTab = document.getElementById("clipsTab");
+var soundsTab = document.getElementById("soundsTab");
+var shoppingTab = document.getElementById("shoppingTab");
+var newsTab = document.getElementById("newsTab");
 
-function changeSearchMode(mode) {
+var homeAllTab = document.getElementById("homeAllTab");
+var homeDirectTab = document.getElementById("homeDirectTab");
 
-    searchMode = mode;
 
-    allTab.classList.toggle("active", mode === "all");
-    imagesTab.classList.toggle("active", mode === "images");
+// UPDATE HOMEPAGE BUTTONS
+
+function updateHomeButtons() {
+
+    if (homeAllTab) {
+        homeAllTab.classList.toggle("active", homeMode === "all");
+    }
+
+    if (homeDirectTab) {
+        homeDirectTab.classList.toggle("active", homeMode === "direct");
+    }
+
+}
+
+
+// UPDATE RESULTS BUTTONS
+
+function updateResultsButtons(mode) {
+
+    var tabs = {
+        all: allTab,
+        images: imagesTab,
+        clips: clipsTab,
+        sounds: soundsTab,
+        shopping: shoppingTab,
+        news: newsTab
+    };
+
+    Object.keys(tabs).forEach(function(key) {
+
+        if (tabs[key]) {
+            tabs[key].classList.toggle("active", mode === key);
+        }
+
+    });
+
+}
+
+
+// HOMEPAGE TOGGLE
+
+if (homeAllTab) {
+    homeAllTab.addEventListener("click", function() {
+        homeMode = "all";
+        updateHomeButtons();
+    });
+}
+
+if (homeDirectTab) {
+    homeDirectTab.addEventListener("click", function() {
+        homeMode = "direct";
+        updateHomeButtons();
+    });
+}
+
+
+// RESULTS PAGE TAB FUNCTION
+
+function selectResultsTab(mode) {
+
+    resultsMode = mode;
+
+    updateResultsButtons(mode);
 
     if (lastSearchQuery) {
         performSearch(lastSearchQuery, mode);
@@ -640,10 +877,47 @@ function changeSearchMode(mode) {
 
 }
 
-allTab.addEventListener("click", function() {
-    changeSearchMode("all");
-});
 
-imagesTab.addEventListener("click", function() {
-    changeSearchMode("images");
-});
+// RESULTS PAGE BUTTONS
+
+if (allTab) {
+    allTab.addEventListener("click", function() {
+        selectResultsTab("all");
+    });
+}
+
+if (imagesTab) {
+    imagesTab.addEventListener("click", function() {
+        selectResultsTab("images");
+    });
+}
+
+if (clipsTab) {
+    clipsTab.addEventListener("click", function() {
+        selectResultsTab("clips");
+    });
+}
+
+if (soundsTab) {
+    soundsTab.addEventListener("click", function() {
+        selectResultsTab("sounds");
+    });
+}
+
+if (shoppingTab) {
+    shoppingTab.addEventListener("click", function() {
+        selectResultsTab("shopping");
+    });
+}
+
+if (newsTab) {
+    newsTab.addEventListener("click", function() {
+        selectResultsTab("news");
+    });
+}
+
+
+// INITIAL BUTTON STATES
+
+updateHomeButtons();
+updateResultsButtons(resultsMode);
