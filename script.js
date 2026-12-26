@@ -325,13 +325,7 @@ document.getElementById("go").addEventListener("click", function() {
         "all"
     );
 });
-// BACK TO HOMEPAGE
 
-document.getElementById("returnHome").addEventListener("click", function() {
-
-    showScreen("home_page");
-
-});
 
 // SEARCH BAR ENTER KEY
 
@@ -632,7 +626,9 @@ var searchMode = "all";
 var lastSearchQuery = "";
 var allTab = document.getElementById("allTab");
 var imagesTab = document.getElementById("imagesTab");
+
 function changeSearchMode(mode) {
+
     searchMode = mode;
 
     allTab.classList.toggle("active", mode === "all");
@@ -641,6 +637,7 @@ function changeSearchMode(mode) {
     if (lastSearchQuery) {
         performSearch(lastSearchQuery, mode);
     }
+
 }
 
 allTab.addEventListener("click", function() {
