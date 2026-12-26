@@ -628,20 +628,19 @@ document.getElementById("resultsSearchBar")
 // SEARCH MODE TOGGLE
 // =================================
 
+var searchMode = "all";
+var lastSearchQuery = "";
 var allTab = document.getElementById("allTab");
 var imagesTab = document.getElementById("imagesTab");
-
 function changeSearchMode(mode) {
-
     searchMode = mode;
 
     allTab.classList.toggle("active", mode === "all");
     imagesTab.classList.toggle("active", mode === "images");
 
-    if (lastSearchQuery !== "") {
+    if (lastSearchQuery) {
         performSearch(lastSearchQuery, mode);
     }
-
 }
 
 allTab.addEventListener("click", function() {
