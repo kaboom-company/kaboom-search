@@ -922,20 +922,29 @@ if (newsTab) {
 updateHomeButtons();
 updateResultsButtons(resultsMode);
 
-// ==================================
-// ADDRESS BAR SEARCH SUPPORT
-// ==================================
 
-window.addEventListener("DOMContentLoaded", function() {
+/* =================================
+   KABOOM BROWSER ADDRESS SEARCH
+================================= */
+
+(function() {
+
     const params = new URLSearchParams(window.location.search);
     const query = params.get("q");
 
-    if (query) {
-        const searchBar = document.getElementById("searchBar");
+    if (!query) return;
 
-        if (searchBar) {
-            searchBar.value = query;
-            performSearch(query);
-        }
+    const searchBar = document.getElementById("searchBar");
+
+    if (!searchBar) {
+        console.error("Kaboom Search: Search bar not found!");
+        return;
     }
-});
+
+    console.log("Kaboom Browser search query:", query);
+
+    searchBar.value = query;
+
+    performSearch(query, "all");
+
+})();
