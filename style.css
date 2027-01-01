@@ -948,3 +948,61 @@ a:hover {
 .sound-result-card a:hover {
     text-decoration: underline;
 }
+
+/* =================================
+   KABOOM SHOPPING RESULTS
+================================= */
+
+.shopping-results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.shopping-result-card {
+    background: var(--card-background, #ffffff);
+    border: 1px solid var(--border-color, #dddddd);
+    border-radius: 12px;
+    padding: 16px;
+    overflow: hidden;
+}
+
+.shopping-product-image {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.shopping-result-card h3 {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.shopping-result-card p {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.shopping-price {
+    font-weight: bold;
+    color: #DB571F;
+}
+
+.shopping-offer {
+    border-top: 1px solid var(--border-color, #dddddd);
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.shopping-result-card a {
+    color: #DB571F;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.shopping-result-card a:hover {
+    text-decoration: underline;
+}
