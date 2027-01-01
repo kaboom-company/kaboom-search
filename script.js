@@ -296,7 +296,7 @@ body: JSON.stringify({
         );
 
         var data = await response.json();
-
+console.log("KABOOM BACKEND RESPONSE:", data);
        if (!response.ok) {
     console.error("Backend response:", data);
 
