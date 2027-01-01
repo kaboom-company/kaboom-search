@@ -4,16 +4,25 @@
 ================================= */
 
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
+html,
 body {
+    width: 100%;
+    min-height: 100%;
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+body {
     background: var(--background);
     color: var(--text);
 }
-
 :root {
     --orange: #DB571F;
     --dark: #252525;
@@ -886,4 +895,56 @@ a:hover {
 }
 .home-main > p {
     margin-bottom: 15px;
+}
+
+/* =================================
+   KABOOM SOUNDS RESULTS
+================================= */
+
+.sound-results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+    width: 100%;
+}
+
+.sound-result-card {
+    background: var(--card-background, #ffffff);
+    color: var(--text-color, #202020);
+    border: 1px solid var(--border-color, #dddddd);
+    border-radius: 12px;
+    padding: 18px;
+    min-width: 0;
+}
+
+.sound-result-card h3 {
+    margin: 0 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.sound-result-card p {
+    overflow-wrap: anywhere;
+}
+
+.sound-creator,
+.sound-duration,
+.sound-license {
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+.sound-result-card audio {
+    display: block;
+    width: 100%;
+    margin: 14px 0;
+}
+
+.sound-result-card a {
+    color: #DB571F;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.sound-result-card a:hover {
+    text-decoration: underline;
 }
