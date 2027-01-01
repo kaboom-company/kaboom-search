@@ -296,8 +296,10 @@ body: JSON.stringify({
         );
 
         var data = await response.json();
-console.log("KABOOM BACKEND RESPONSE:", data);
-       if (!response.ok) {
+console.log(
+    "KABOOM BACKEND RESPONSE:",
+    JSON.stringify(data, null, 2)
+);       if (!response.ok) {
     console.error("Backend response:", data);
 
     throw new Error(
@@ -516,8 +518,10 @@ if (activeMode === "clips") {
                     "<p>No products found. Try another search.</p>";
 
                 resultsCount.textContent = "No products found";
-                console.log("Shopping API response:", shoppingData);
-                return;
+console.log(
+    "SHOPPING DATA:",
+    JSON.stringify(shoppingData, null, 2)
+);                return;
             }
 
             resultsCount.textContent =
