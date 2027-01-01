@@ -297,10 +297,14 @@ body: JSON.stringify({
 
         var data = await response.json();
 
-        if (!response.ok) {
-            throw new Error(data.error || "Search request failed.");
-        }
+       if (!response.ok) {
+    console.error("Backend response:", data);
 
+    throw new Error(
+        (data.error || "Search request failed.") +
+        " (HTTP " + response.status + ")"
+    );
+}
         resultsList.innerHTML = "";
 
         // =================================
@@ -720,16 +724,14 @@ if (activeMode === "news") {
 
         });
 
-    } catch (error) {
+     } catch (error) {
 
-        resultsList.innerHTML =
-            "<p>Sorry! Something went wrong while searching.</p>";
+    resultsList.innerHTML =
+        "<p>Search error: " + error.message + "</p>";
 
-        resultsCount.textContent = "Search failed";
+    resultsCount.textContent = "Search failed";
 
-        console.error("Kaboom Search error:", error);
-
-    }
+    console.error("Kaboom Search error:", error);
 
 }
 
