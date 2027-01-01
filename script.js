@@ -734,7 +734,7 @@ if (activeMode === "news") {
     console.error("Kaboom Search error:", error);
 
 }
-
+}
 document.getElementById("go").addEventListener("click", function() {
     performSearch(
         document.getElementById("searchBar").value,
