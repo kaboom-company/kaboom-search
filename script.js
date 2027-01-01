@@ -503,15 +503,10 @@ if (activeMode === "clips") {
 
         if (activeMode === "shopping") {
 
-            var shoppingData = data.shopping || {};
+           var shoppingData = data.shopping || {};
 
-            // Support the product arrays returned by the API
-            var products =
-                shoppingData.shopping_results ||
-                shoppingData.products ||
-                shoppingData.results ||
-                shoppingData.items ||
-                [];
+var products =
+    shoppingData.data?.products || [];
 
             if (!Array.isArray(products) || products.length === 0) {
                 resultsList.innerHTML =
@@ -569,18 +564,43 @@ console.log(
                     card.appendChild(rating);
                 }
 
-                // PRICE RANGE
-                if (Array.isArray(product.typical_price_range) &&
-                    product.typical_price_range.length > 0) {
+               // PRODUCT PRICE
 
-                    var price = document.createElement("p");
-                    price.className = "shopping-price";
-                    price.textContent =
-                        product.typical_price_range.join(" – ");
+if (product.price) {
+    var price = document.createElement("p");
+    price.className = "shopping-price";
+    price.textContent = product.price;
 
-                    card.appendChild(price);
-                }
+    card.appendChild(price);
+}
 
+// ORIGINAL PRICE
+
+if (product.original_price) {
+    var originalPrice = document.createElement("p");
+    originalPrice.textContent =
+        "Usually " + product.original_price;
+
+    card.appendChild(originalPrice);
+}
+// STORE NAME
+
+if (product.store_name) {
+    var store = document.createElement("p");
+    store.textContent = "Sold by " + product.store_name;
+
+    card.appendChild(store);
+}
+
+// SHIPPING
+
+if (product.shipping) {
+    var shipping = document.createElement("p");
+    shipping.textContent = product.shipping;
+
+    card.appendChild(shipping);
+}
+                
                 // DESCRIPTION
                 if (product.product_description) {
                     var description = document.createElement("p");
