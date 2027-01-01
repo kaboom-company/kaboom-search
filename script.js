@@ -282,12 +282,13 @@ updateResultsButtons(resultsMode);
                     "Content-Type": "application/json"
                 },
 body: JSON.stringify({
-    action:
-        activeMode === "images" ? "images" :
-        activeMode === "clips" ? "videos" :
-        activeMode === "sounds" ? "sounds" :
-        activeMode === "news" ? "news" :
-        "search",
+  action:
+    activeMode === "images" ? "images" :
+    activeMode === "clips" ? "videos" :
+    activeMode === "sounds" ? "sounds" :
+    activeMode === "shopping" ? "shopping" :
+    activeMode === "news" ? "news" :
+    "search",
 
     query: searchText
 })
@@ -486,6 +487,153 @@ if (activeMode === "clips") {
             });
 
             resultsList.appendChild(soundGrid);
+
+            return;
+        }
+
+        // =================================
+        // KABOOM SHOPPING RESULTS
+        // =================================
+
+        if (activeMode === "shopping") {
+
+            var shoppingData = data.shopping || {};
+
+            // Support the product arrays returned by the API
+            var products =
+                shoppingData.shopping_results ||
+                shoppingData.products ||
+                shoppingData.results ||
+                shoppingData.items ||
+                [];
+
+            if (!Array.isArray(products) || products.length === 0) {
+                resultsList.innerHTML =
+                    "<p>No products found. Try another search.</p>";
+
+                resultsCount.textContent = "No products found";
+                console.log("Shopping API response:", shoppingData);
+                return;
+            }
+
+            resultsCount.textContent =
+                products.length + " products found";
+
+            var shoppingGrid = document.createElement("div");
+            shoppingGrid.className = "shopping-results-grid";
+
+            products.forEach(function(product) {
+
+                var card = document.createElement("div");
+                card.className = "shopping-result-card";
+
+                // PRODUCT IMAGE
+                var photos = product.product_photos || product.images || [];
+                var imageURL = Array.isArray(photos) ? photos[0] : "";
+
+                if (imageURL) {
+                    var image = document.createElement("img");
+                    image.className = "shopping-product-image";
+                    image.src = imageURL;
+                    image.alt = product.product_title || "Product";
+                    image.loading = "lazy";
+                    card.appendChild(image);
+                }
+
+                // PRODUCT TITLE
+                var heading = document.createElement("h3");
+                heading.textContent =
+                    product.product_title ||
+                    product.title ||
+                    "Untitled product";
+
+                card.appendChild(heading);
+
+                // PRODUCT RATING
+                if (product.product_rating) {
+                    var rating = document.createElement("p");
+                    rating.textContent =
+                        "★ " + product.product_rating +
+                        (product.product_num_reviews
+                            ? " (" + product.product_num_reviews + " reviews)"
+                            : "");
+
+                    card.appendChild(rating);
+                }
+
+                // PRICE RANGE
+                if (Array.isArray(product.typical_price_range) &&
+                    product.typical_price_range.length > 0) {
+
+                    var price = document.createElement("p");
+                    price.className = "shopping-price";
+                    price.textContent =
+                        product.typical_price_range.join(" – ");
+
+                    card.appendChild(price);
+                }
+
+                // DESCRIPTION
+                if (product.product_description) {
+                    var description = document.createElement("p");
+                    description.textContent =
+                        product.product_description;
+
+                    card.appendChild(description);
+                }
+
+                // MERCHANT OFFERS
+                var offers = Array.isArray(product.offers)
+                    ? product.offers
+                    : [];
+
+                offers.slice(0, 3).forEach(function(offer) {
+
+                    var offerBox = document.createElement("div");
+                    offerBox.className = "shopping-offer";
+
+                    var store = document.createElement("p");
+                    store.textContent =
+                        offer.store_name || "Store";
+
+                    var offerPrice = document.createElement("p");
+                    offerPrice.className = "shopping-price";
+                    offerPrice.textContent =
+                        offer.price || "Price unavailable";
+
+                    offerBox.appendChild(store);
+                    offerBox.appendChild(offerPrice);
+
+                    if (offer.offer_page_url) {
+                        var storeLink = document.createElement("a");
+                        storeLink.href = offer.offer_page_url;
+                        storeLink.target = "_blank";
+                        storeLink.rel = "noopener noreferrer";
+                        storeLink.textContent = "View offer";
+
+                        offerBox.appendChild(storeLink);
+                    }
+
+                    card.appendChild(offerBox);
+
+                });
+
+                // PRODUCT PAGE
+                if (product.product_page_url) {
+                    var productLink = document.createElement("a");
+                    productLink.href = product.product_page_url;
+                    productLink.target = "_blank";
+                    productLink.rel = "noopener noreferrer";
+                    productLink.textContent = "View product";
+
+                    card.appendChild(productLink);
+                }
+
+                shoppingGrid.appendChild(card);
+
+            });
+
+            resultsList.appendChild(shoppingGrid);
 
             return;
         }
