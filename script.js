@@ -281,15 +281,16 @@ updateResultsButtons(resultsMode);
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({
-action:
-    activeMode === "images" ? "images" :
-    activeMode === "clips" ? "videos" :
-    activeMode === "news" ? "news" :
-    "search",
+body: JSON.stringify({
+    action:
+        activeMode === "images" ? "images" :
+        activeMode === "clips" ? "videos" :
+        activeMode === "sounds" ? "sounds" :
+        activeMode === "news" ? "news" :
+        "search",
 
-query: searchText
-                })
+    query: searchText
+})
             }
         );
 
@@ -396,6 +397,99 @@ if (activeMode === "clips") {
 
     return;
 }
+        
+        // =================================
+        // FREESOUND AUDIO RESULTS
+        // =================================
+
+        if (activeMode === "sounds") {
+
+            if (!data.sounds || data.sounds.length === 0) {
+                resultsList.innerHTML =
+                    "<p>No sounds found. Try another search.</p>";
+
+                resultsCount.textContent = "No sounds found";
+                return;
+            }
+
+            resultsCount.textContent =
+                data.total + " sounds found";
+
+            var soundGrid = document.createElement("div");
+            soundGrid.className = "sound-results-grid";
+
+            data.sounds.forEach(function(sound) {
+
+                var card = document.createElement("div");
+                card.className = "sound-result-card";
+
+                // SOUND TITLE
+                var heading = document.createElement("h3");
+                heading.textContent = sound.title || "Untitled sound";
+
+                // CREATOR
+                var creator = document.createElement("p");
+                creator.className = "sound-creator";
+                creator.textContent =
+                    "By " + (sound.creator || "Unknown creator");
+
+                // DURATION
+                var duration = document.createElement("p");
+                duration.className = "sound-duration";
+
+                var seconds = Number(sound.duration);
+
+                duration.textContent =
+                    Number.isFinite(seconds)
+                        ? Math.floor(seconds / 60) + "m " +
+                          Math.round(seconds % 60) + "s"
+                        : "Duration unavailable";
+
+                // AUDIO PLAYER
+                var player = document.createElement("audio");
+                player.controls = true;
+                player.preload = "none";
+
+                if (sound.audioURL) {
+                    player.src = sound.audioURL;
+                }
+
+                // LICENCE
+                var license = document.createElement("p");
+                license.className = "sound-license";
+                license.textContent =
+                    "Licence: " + (sound.license || "See original page");
+
+                // ORIGINAL SOUND PAGE
+                var source = document.createElement("a");
+                source.href = "https://freesound.org/s/" + sound.id + "/";
+                source.target = "_blank";
+                source.rel = "noopener noreferrer";
+                source.textContent = "View on Freesound";
+
+                // DESCRIPTION
+                var description = document.createElement("p");
+                description.className = "sound-description";
+                description.textContent = sound.description || "";
+
+                // ADD EVERYTHING TO CARD
+                card.appendChild(heading);
+                card.appendChild(creator);
+                card.appendChild(duration);
+                card.appendChild(player);
+                card.appendChild(license);
+                card.appendChild(description);
+                card.appendChild(source);
+
+                soundGrid.appendChild(card);
+
+            });
+
+            resultsList.appendChild(soundGrid);
+
+            return;
+        }
+
 // =================================
 // TAVILY NEWS RESULTS
 // =================================
